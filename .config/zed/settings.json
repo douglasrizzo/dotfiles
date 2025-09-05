@@ -1,0 +1,89 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "diagnostics": {
+    "inline": {
+      "update_debounce_ms": 1000
+    }
+  },
+  "inlay_hints": {
+    "enabled": true
+  },
+  "use_smartcase_search": true,
+  "git": {
+    "inline_blame": {
+      "enabled": false
+    }
+  },
+  "show_signature_help_after_edits": true,
+  "extend_comment_on_newline": false,
+  "ui_font_size": 15,
+  "buffer_font_size": 15,
+  "buffer_font_family": "Iosevka",
+  "format_on_save": "on",
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Ayu Dark"
+  },
+  "languages": {
+    "Rust": {
+      "show_edit_predictions": false
+    },
+    "Python": {
+      "language_servers": [
+        "ruff",
+        "pyright",
+        "!pylsp"
+      ],
+      "formatter": [
+        {
+          "code_actions": {
+            "source.organizeImports.ruff": true,
+            "source.fixAll.ruff": true
+          }
+        },
+        {
+          "language_server": {
+            "name": "ruff"
+          }
+        }
+      ]
+    },
+    "SQL": {
+      "formatter": {
+        "external": {
+          "command": "sql-formatter",
+          "arguments": [
+            "--language",
+            "bigquery",
+            "-c",
+            "~/code/sql-formatter.json"
+          ]
+        }
+      }
+    },
+    "Shell Script": {
+      "formatter": {
+        "external": {
+          "command": "shfmt",
+          "arguments": [
+            "--filename",
+            "{buffer_path}"
+          ]
+        }
+      }
+    },
+    "TOML": {
+      "language_servers": [
+        "taplo"
+      ]
+    }
+  }
+}

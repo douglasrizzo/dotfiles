@@ -2,7 +2,7 @@ line-length = 120
 indent-width = 2
 preview = true
 
-target-version = "py310"
+target-version = "py312"
 
 [lint]
 select = [
@@ -59,7 +59,7 @@ unfixable = []
 dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
 
 [lint.pydocstyle]
-convention = "google"
+convention = "numpy"
 
 [format]
 # Like Black, use double quotes for strings.

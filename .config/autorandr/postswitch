@@ -1,0 +1,4 @@
+#!/bin/sh
+
+# restart bspwm
+bspc wm -r

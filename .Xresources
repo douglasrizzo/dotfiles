@@ -1,5 +1,3 @@
-#include "/home/dodo/.xcolors/deusex"
-
 *.background: BACKGROUND
 *.foreground: FOREGROUND
 *.color0: COLOR0

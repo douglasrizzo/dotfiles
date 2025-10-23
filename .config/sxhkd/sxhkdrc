@@ -75,32 +75,9 @@ super + r
 super + ctrl + r
 	bspc wm -r
 
-# Logout
-super + ctrl + Escape
-	yad --fixed \
-	--image="dialog-question" \
-	--title "Logout" \
-	--text "Logout?" \
-	--button="yad-yes:0" \
-	--button="yad-no:1" && bspc quit
-
-# Reboot
-super + shift + Escape
-	yad --fixed \
-	--image="dialog-question" \
-	--title "Reboot" \
-	--text "Reboot?" \
-	--button="yad-yes:0" \
-	--button="yad-no:1" && systemctl reboot
-
-# Poweroff
-super + alt + Escape
-	yad --fixed \
-	--image="dialog-question" \
-	--title "Power off" \
-	--text "Power off?" \
-	--button="yad-yes:0" \
-	--button="yad-no:1" && systemctl poweroff
+# Open System Menu
+super + Escape
+    $XDG_CONFIG_HOME/scripts/system_menu.sh
 
 # Close window/kill application
 super + {BackSpace,w,q}

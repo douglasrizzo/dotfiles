@@ -18,6 +18,7 @@ keepassxc
 keychain
 libmpdclient
 make
+mcfly
 nano-syntax-highlighting
 nemo
 nemo-fileroller
@@ -54,10 +55,6 @@ zen-browser
 zip
 zoxide
 zsh
-zsh-autocomplete
-zsh-autosuggestions
-zsh-completions
-zsh-syntax-highlighting
 
 ttc-iosevka
 noto-fonts-cjk

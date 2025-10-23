@@ -21,13 +21,7 @@
   {
     "context": "Workspace",
     "bindings": {
-      "ctrl-_": "terminal_panel::ToggleFocus"
-    }
-  },
-  {
-    "context": "Workspace",
-    "bindings": {
-      "ctrl-`": null
+      //
     }
   }
 ]

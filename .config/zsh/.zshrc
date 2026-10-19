@@ -29,8 +29,8 @@ zstyle ':completion:*:git:*' group-order 'main commands' 'alias commands' 'exter
 eval "$(zoxide init zsh)"
 # mcfly
 eval "$(mcfly init zsh)"
-# keychain
-eval "$(keychain --eval id_rsa -q)"
+# direnv
+eval "$(direnv hook zsh)"
 
 # Numpad Enter, when NumLock is turned off
 bindkey -s "^[OM" "^M"
@@ -50,7 +50,20 @@ bindkey '3~' delete-word
 
 alias cat=bat
 alias ls=eza
-
-. "$HOME/.local/share/../bin/env"
-
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - zsh)"
 eval $(uv generate-shell-completion zsh)
+
+# Point SSH agent to the GPG agent
+export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+
+# opencode
+export PATH=$HOME/.opencode/bin:$PATH
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f "$HOME/Downloads/google-cloud-sdk/path.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/path.zsh.inc"; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/Downloads/google-cloud-sdk/completion.zsh.inc"; fi
+export PATH="$PATH:$HOME/development/flutter/bin"

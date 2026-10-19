@@ -4,7 +4,7 @@ export XDG_DATA_HOME=$HOME/.local/share
 export XDG_STATE_HOME=$HOME/.local/state
 export ZDOTDIR=$XDG_CONFIG_HOME/zsh
 
-export TERMINAL="alacritty"
+export TERMINAL="ghostty"
 export EDITOR=/usr/bin/nano
 export QT_QPA_PLATFORMTHEME="qt5ct"
 export GTK2_RC_FILES="$HOME/.gtkrc-2.0"
@@ -59,6 +59,11 @@ export BUNDLE_USER_CACHE="${XDG_CACHE_HOME}/bundle"
 export BUNDLE_USER_PLUGIN="${XDG_DATA_HOME}/bundle"
 export OLLAMA_MODELS="${XDG_DATA_HOME}/ollama/models"
 export W3M_DIR="${XDG_DATA_HOME}/w3m"
+# This fixes the input on Wayland for apps like Ghostty, makes dead keys work
+export GTK_IM_MODULE=simple
+
 alias wget=wget --hsts-file="${XDG_DATA_HOME}wget-hsts"
 alias cat=bat
 alias ls=eza
+
+. "$HOME/.local/share/../bin/env"

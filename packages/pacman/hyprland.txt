@@ -1,0 +1,15 @@
+# used in keyboard shortcuts
+brightnessctl
+playerctl
+
+# pipewire GUI
+helvum
+
+# Hyprland/Wayland utilities
+hyprlock
+hyprpaper
+hyprshot
+waybar
+wofi
+xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland

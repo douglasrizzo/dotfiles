@@ -1,0 +1,2 @@
+# let URLs open apps
+ocs-url

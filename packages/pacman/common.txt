@@ -1,0 +1,50 @@
+# command-line utilities
+bat
+btop
+eza
+mcfly
+zoxide
+keychain
+git
+nano-syntax-highlighting
+
+# necessary for mega-cmd (in AUR list)
+fuse2
+
+# in case ntp does not come preinstalled
+ntp
+
+# used to configure .config
+stow
+
+reflector
+
+# apps
+network-manager-applet
+imv
+keepassxc
+blueman
+ghostty
+discord
+telegram-desktop
+
+# custom dialogs
+yad
+# shell
+zsh
+# decompressors
+p7zip
+unp
+
+# fonts
+noto-fonts-cjk
+otf-latinmodern-math
+ttc-iosevka
+ttf-cascadia-code-nerd
+ttf-font-awesome
+ttf-hack
+ttf-inconsolata
+ttf-nerd-fonts-symbols
+ttf-nerd-fonts-symbols-mono
+ttf-roboto
+ttf-roboto-mono

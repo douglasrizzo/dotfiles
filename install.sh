@@ -3,52 +3,26 @@ bold=$(tput bold)
 normal=$(tput sgr0)
 
 install_stuff() {
-	echo "${bold}Installing stuff from pacman...${normal}"
-	sudo cat pacman_list.txt | sudo pacman -S --needed -
-
-	echo "${bold}Installing yay from AUR...${normal}"
+	echo "${bold}Installing yay...${normal}"
 	sudo pacman -S --needed git base-devel &&
 		git clone https://aur.archlinux.org/yay.git &&
 		cd yay &&
 		makepkg -si &&
 		cd .. &&
 		rm -rf yay
-
-	echo "${bold}Installing stuff with yay...${normal}"
-	yay -S - <aur_list.txt
-}
-
-config_terminal() {
-	echo "${bold}Configuring ZSH...${normal}"
-	sudo pacman -S --needed zsh
-
-	echo "${bold}Downloading oh my zsh...${normal}"
-	sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
-
-	echo "${bold}Downloading powerlevel10k and its fonts...${normal}"
-	wget https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Regular.ttf -P ~/.local/share/fonts
-	wget https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold.ttf -P ~/.local/share/fonts
-	wget https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Italic.ttf -P ~/.local/share/fonts
-	wget https://github.com/romkatv/powerlevel10k-media/raw/master/MesloLGS%20NF%20Bold%20Italic.ttf -P ~/.local/share/fonts
-	git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"/themes/powerlevel10k
+	
+	echo "${bold}Installing stuff from pacman and AUR...${normal}"
+	grep -ho "^[^#\n].*" "^[^#;]" packages/{aur,pacman}/{common,hyprland}.txt | yay -S --needed -
 }
 
 link_stuff() {
 	echo "${bold}Linking home files with stow...${normal}"
 	stow . -t $HOME
-
-	echo "${bold}Linking Xorg files...${normal}"
-	sudo ln -vsf "$(pwd)"/xorg.conf /etc/X11/xorg.conf
-	sudo ln -vsf "$(pwd)"/xorg.conf.d/* /etc/X11/xorg.conf.d/
+	echo "${bold}Copying configs into root dirs...${normal}"
+	sudo sh root-configs/copy.sh
 }
 
 download_stuff() {
-	echo "${bold}Downloading rofi themes...${normal}"
-	git clone https://github.com/davatorium/rofi-themes.git && mv rofi-themes/User\ Themes/*.rasi ~/.config/rofi/ && rm -rf rofi-themes
-
-	echo "${bold}Downloading TeX Live netinstall to ~/Downloads...${normal}"
-	wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz -P ~/Downloads
-
 	echo "${bold}Downloading Zotero addons to ~/Downloads...${normal}"
 	wget https://github.com/bwiernik/zotero-shortdoi/releases/latest/download/zotero-shortdoi-1.3.9.xpi -P ~/Downloads
 	wget https://github.com/retorquere/zotero-better-bibtex/releases/latest/download/zotero-better-bibtex-5.2.70.xpi -P ~/Downloads
@@ -58,9 +32,10 @@ download_stuff() {
 }
 
 install_python() {
-	echo "${bold}Downloading Miniconda to ~/Downloads...${normal}"
-	wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/Downloads/miniconda.sh
-	chmod +x ~/Downloads/miniconda.sh
-	~/Downloads/miniconda.sh -b -p "$HOME"/.anaconda3
-	rm ~/Downloads/miniconda.sh
+	curl -fsSL https://pyenv.run | sh &&
+		echo 'export PYENV_ROOT="$HOME/.pyenv"' >>${ZDOTDIR:-$HOME}/.zshrc
+	curl -LsSf https://astral.sh/uv/install.sh | sh &&
+		echo '[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"' >>${ZDOTDIR:-$HOME}/.zshrc &&
+		echo 'eval "$(pyenv init - zsh)"' >>${ZDOTDIR:-$HOME}/.zshrc &&
+		echo 'eval $(uv generate-shell-completion zsh)' >>${ZDOTDIR:-$HOME}/.zshrc
 }

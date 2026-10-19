@@ -1,0 +1,25 @@
+# zsh 'package manager'
+antigen
+# zsh autocomplete
+carapace
+
+# MEGA
+megacmd-bin
+megasync-bin
+
+# apps
+visual-studio-code-bin
+zotero-bin
+zen-browser
+
+# dark themes
+gnome-themes-extra
+gnome-themes-extra-gtk2
+adwaita-qt5-git
+adwaita-qt6-git
+
+# fonts
+lexend-fonts-git
+otf-stix
+ttf-b612
+ttf-meslo-nerd-font-powerlevel10k

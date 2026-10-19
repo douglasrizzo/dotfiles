@@ -21,8 +21,8 @@ _darcs
 ^/LICENSE.*
 ^/COPYING
 
-^/aur_list.txt
-^/pacman_list.txt
+^/packages
+^/root-configs
 ^/tlmgr_list.txt
 ^/xorg.conf
 xorg.conf.d

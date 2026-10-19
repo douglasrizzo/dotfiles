@@ -12,7 +12,10 @@ install_stuff() {
 		rm -rf yay
 	
 	echo "${bold}Installing stuff from pacman and AUR...${normal}"
-	grep -ho "^[^#\n].*" "^[^#;]" packages/{aur,pacman}/{common,hyprland}.txt | yay -S --needed -
+	grep -hvE '^[[:space:]]*(#|$)' \
+		packages/aur/common.txt packages/aur/hyprland.txt \
+		packages/pacman/common.txt packages/pacman/hyprland.txt |
+		yay -S --needed -
 }
 
 link_stuff() {

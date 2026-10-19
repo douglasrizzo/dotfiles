@@ -44,3 +44,6 @@
 .config/zsh/.zsh_history
 .config/zsh/.zshrc.pre-oh-my-zsh
 *~
+.config/zsh/.zshrc.backup
+.config/zsh/.zshrc.zwc
+.config/neofetch/neofetch-themes/

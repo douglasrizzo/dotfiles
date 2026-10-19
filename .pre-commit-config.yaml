@@ -11,9 +11,10 @@ repos:
       - id: check-yaml
       - id: check-toml
       - id: check-xml
-      - id: check-json
-      - id: pretty-format-json
-        args: ["--autofix"]
+  - repo: https://gitlab.com/bmares/check-json5
+    rev: v1.0.0
+    hooks:
+    - id: check-json5
   - repo: https://github.com/scop/pre-commit-shfmt
     rev: v3.8.0-1
     hooks:

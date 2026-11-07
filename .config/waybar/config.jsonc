@@ -22,7 +22,6 @@
         "memory",
         "temperature",
         "backlight",
-        "keyboard-state",
         "power-profiles-daemon",
         "battery",
         "wireplumber",
@@ -39,15 +38,6 @@
     },
     "backlight/slider": {
         "min":10,"max":100
-    },
-    "keyboard-state": {
-        "numlock": true,
-        "capslock": true,
-        "format": "{name} {icon}",
-        "format-icons": {
-            "locked": "",
-            "unlocked": ""
-        }
     },
     "idle_inhibitor": {
         "format": "{icon}",

@@ -23,6 +23,8 @@ link_stuff() {
 	stow . -t $HOME
 	echo "${bold}Copying configs into root dirs...${normal}"
 	sudo sh root-configs/copy.sh
+	echo "${bold}Enabling user services...${normal}"
+	systemctl --user enable waybar.service
 }
 
 download_stuff() {

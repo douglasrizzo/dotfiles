@@ -12,7 +12,12 @@
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
 -- change the DPI scaling of one of the monitors
-hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1.33 })
+-- explicit positions: "auto" lays outputs out left-to-right in detection order, which
+-- follows GPU order (HDMI is wired to the NVIDIA card, eDP to the Intel one), so it flips.
+-- eDP is 2560x1600 / 1.33 scale = 1920x1200 logical px, so the HDMI monitor starts at x=1920,
+-- and eDP sits 1440 - 1200 = 240 px lower so both bottoms line up.
+hl.monitor({ output = "eDP-1", mode = "preferred", position = "0x240", scale = 1.33 })
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "1920x0", scale = 1 })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
 
 

@@ -12,4 +12,4 @@ ret=$?
 
 [[ $ret -eq 0 ]] && systemctl poweroff
 [[ $ret -eq 1 ]] && systemctl reboot
-[[ $ret -eq 2 ]] && hyprctl dispatch exit
+[[ $ret -eq 2 ]] && hyprctl dispatch 'hl.dsp.exit()'

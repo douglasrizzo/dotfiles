@@ -24,6 +24,7 @@ _darcs
 ^/packages
 ^/root-configs
 ^/tlmgr_list.txt
+^/hooks
 ^/xorg.conf
 xorg.conf.d
 install.sh

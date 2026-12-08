@@ -30,4 +30,10 @@ Settings that should stay out of this repository go in `~/Documents/zshrc_privat
 `pre-commit install` enables the hooks in `.pre-commit-config.yaml`. Two of them keep private data out of commits:
 
 - `gitleaks` blocks secrets such as API keys and tokens.
-- `private-patterns` blocks text that is private without being a secret, such as work hostnames or email addresses. It checks staged files and the name and email git will commit with against `.git/info/private-patterns`: one extended regular expression per line, matched case-insensitively, with `#` starting a comment. That file stays inside `.git`, so it is never committed: create it in each clone.
+
+- `private-patterns` blocks text that is private without being a secret, such as work hostnames or email addresses. It checks staged files, the commit message, and the name and email git will commit with. The patterns come from two files, neither inside the working tree, so neither is ever committed:
+
+  - `.git/info/private-patterns`, for this clone only;
+  - `~/.local/share/private-patterns` (or `$XDG_DATA_HOME/private-patterns`), shared by every repository on the machine.
+
+  Each file holds one extended regular expression per line, matched case-insensitively, with `#` starting a comment. The hook fails if a file exists but cannot be read, or holds an invalid expression.

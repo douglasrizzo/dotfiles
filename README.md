@@ -19,6 +19,7 @@ My configuration for an Arch Linux desktop running Hyprland, with the package li
 . ./install.sh
 install_stuff   # yay, then the common and hyprland package lists
 link_stuff      # stow into $HOME, copy root-configs into /etc, enable the waybar user service
+link_private_patterns  # clone the private pattern list and link it for the leak-check hook
 download_stuff  # Zotero add-ons, into ~/Downloads
 install_python  # pyenv and uv
 ```
@@ -34,6 +35,6 @@ Settings that should stay out of this repository go in `~/Documents/zshrc_privat
 - `private-patterns` blocks text that is private without being a secret, such as work hostnames or email addresses. It checks staged files, the commit message, and the name and email git will commit with. The patterns come from two files, neither inside the working tree, so neither is ever committed:
 
   - `.git/info/private-patterns`, for this clone only;
-  - `~/.local/share/private-patterns` (or `$XDG_DATA_HOME/private-patterns`), shared by every repository on the machine.
+  - `~/.local/share/private-patterns` (or `$XDG_DATA_HOME/private-patterns`), shared by every repository on the machine. `link_private_patterns` links it to a clone of a private repository, so every machine gets the same list.
 
-  Each file holds one extended regular expression per line, matched case-insensitively, with `#` starting a comment. The hook fails if a file exists but cannot be read, or holds an invalid expression.
+  Each file holds one extended regular expression per line, matched case-insensitively, with `#` starting a comment. The hook fails if a file exists but cannot be read, or holds an invalid expression. It also fails when the shared file is missing and the commit is by the owner's GitHub identity, so a machine without the list cannot let those commits through unchecked.

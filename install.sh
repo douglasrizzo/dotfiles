@@ -10,7 +10,7 @@ install_stuff() {
 		makepkg -si &&
 		cd .. &&
 		rm -rf yay
-	
+
 	echo "${bold}Installing stuff from pacman and AUR...${normal}"
 	grep -hvE '^[[:space:]]*(#|$)' \
 		packages/aur/common.txt packages/aur/hyprland.txt \
@@ -25,6 +25,19 @@ link_stuff() {
 	sudo sh root-configs/copy.sh
 	echo "${bold}Enabling user services...${normal}"
 	systemctl --user enable waybar.service
+}
+
+link_private_patterns() {
+	echo "${bold}Linking the private pattern list the leak-check hook reads...${normal}"
+	local data="${XDG_DATA_HOME:-$HOME/.local/share}"
+	if [ -e "$data/private-patterns" ] && [ ! -L "$data/private-patterns" ]; then
+		echo "$data/private-patterns is a regular file; move it into the private-patterns repo first"
+		return 1
+	fi
+	[ -d "$data/private-patterns-repo" ] ||
+		git clone git@github.com:douglasrizzo/private-patterns.git "$data/private-patterns-repo" ||
+		return 1
+	ln -sfn private-patterns-repo/private-patterns "$data/private-patterns"
 }
 
 download_stuff() {
